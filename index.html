@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 无敌破坏王 - 像素风宿舍解压游戏</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="pixel-border game-container">
+        <div class="pixel-border header">
+            <h1 class="pixel-title">� 无敌破坏王</h1>
+            <p class="pixel-subtitle">宿舍解压神器</p>
+            <button class="pixel-btn repair-btn" id="repairBtn">🔧 一键修复</button>
+        </div>
+        
+        <div class="pixel-border dorm-scene" id="dormScene">
+            <div class="pixel-border item desk" data-item="desk" data-hp="3">
+                <div class="pixel-sprite item-content">🪑 书桌</div>
+                <div class="hp-bar"><div class="hp-fill"></div></div>
+            </div>
+            
+            <div class="pixel-border item computer" data-item="computer" data-hp="4">
+                <div class="pixel-sprite item-content">💻 电脑</div>
+                <div class="hp-bar"><div class="hp-fill"></div></div>
+                <div class="pixel-popup special-content computer-content" id="computerContent">
+                    <p class="pixel-text">👨‍🏫 导师：今晚必须交！</p>
+                    <p class="pixel-text">👨‍🏫 导师：这点事都做不好？</p>
+                    <p class="pixel-text">👨‍🏫 导师：别人都能加班！</p>
+                </div>
+            </div>
+            
+            <div class="pixel-border item phone" data-item="phone" data-hp="2">
+                <div class="pixel-sprite item-content">📱 手机</div>
+                <div class="hp-bar"><div class="hp-fill"></div></div>
+                <div class="pixel-popup special-content phone-content" id="phoneContent">
+                    <p class="pixel-text">💔 我们分手吧</p>
+                    <p class="pixel-text">💔 你很好但不合适</p>
+                    <p class="pixel-text">💔 我有新对象了</p>
+                </div>
+            </div>
+            
+            <div class="pixel-border item cup" data-item="cup" data-hp="1">
+                <div class="pixel-sprite item-content">🥛 水杯</div>
+                <div class="hp-bar"><div class="hp-fill"></div></div>
+            </div>
+            
+            <div class="pixel-border item books" data-item="books" data-hp="5">
+                <div class="pixel-sprite item-content">📚 课本</div>
+                <div class="hp-bar"><div class="hp-fill"></div></div>
+            </div>
+            
+            <div class="pixel-border item lamp" data-item="lamp" data-hp="2">
+                <div class="pixel-sprite item-content">💡 台灯</div>
+                <div class="hp-bar"><div class="hp-fill"></div></div>
+            </div>
+            
+            <div class="pixel-border item bed" data-item="bed" data-hp="6">
+                <div class="pixel-sprite item-content">🛏️ 床</div>
+                <div class="hp-bar"><div class="hp-fill"></div></div>
+            </div>
+            
+            <div class="pixel-border item bed-curtain" data-item="bed_curtain" data-hp="3">
+                <div class="pixel-sprite item-content">🚪 床帘</div>
+                <div class="hp-bar"><div class="hp-fill"></div></div>
+                <div class="pixel-popup special-content snore-content" id="snoreContent">
+                    <p class="pixel-text">💤 呼~~~噜~~~</p>
+                    <p class="pixel-text">💤 音量：100分贝！</p>
+                    <p class="pixel-text">💤 震耳欲聋！</p>
+                </div>
+            </div>
+            
+            <div class="pixel-border item chair" data-item="chair" data-hp="2">
+                <div class="pixel-sprite item-content">🪑 椅子</div>
+                <div class="hp-bar"><div class="hp-fill"></div></div>
+            </div>
+            
+            <div class="pixel-border item clothes" data-item="clothes" data-hp="1">
+                <div class="pixel-sprite item-content">👕 脏衣服</div>
+                <div class="hp-bar"><div class="hp-fill"></div></div>
+            </div>
+            
+            <div class="pixel-border item snack" data-item="snack" data-hp="1">
+                <div class="pixel-sprite item-content">🍟 零食</div>
+                <div class="hp-bar"><div class="hp-fill"></div></div>
+            </div>
+            
+            <div class="pixel-border item poster" data-item="poster" data-hp="2">
+                <div class="pixel-sprite item-content">🖼️ 海报</div>
+                <div class="hp-bar"><div class="hp-fill"></div></div>
+            </div>
+        </div>
+        
+        <div class="pixel-border stats-bar">
+            <div class="stat-item">
+                <span class="pixel-text">破坏数: <span id="destroyCount">0</span></span>
+            </div>
+            <div class="stat-item">
+                <span class="pixel-text">连击: <span id="combo">0</span>x</span>
+            </div>
+            <div class="stat-item">
+                <span class="pixel-text">解压值: <span id="stressRelief">0</span>%</span>
+            </div>
+        </div>
+        
+        <div class="pixel-border tips">
+            <p class="pixel-text">💡 连续点击物品造成多次破坏！HP耗尽物品完全破碎！</p>
+        </div>
+    </div>
+    
+    <div id="particleContainer"></div>
+    
+    <audio id="destroySound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRigBAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA" type="audio/wav">
+    </audio>
+    <audio id="breakSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRigBAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA" type="audio/wav">
+    </audio>
+    <audio id="repairSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRigBAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA" type="audio/wav">
+    </audio>
+    
+    <script src="script.js"></script>
+</body>
+</html>

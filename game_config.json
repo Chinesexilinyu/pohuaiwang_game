@@ -1,0 +1,106 @@
+{
+  "items": [
+    {
+      "id": "desk",
+      "hp": 3,
+      "name": "书桌",
+      "emoji": "🪑"
+    },
+    {
+      "id": "computer",
+      "hp": 4,
+      "name": "电脑",
+      "emoji": "💻",
+      "special": true
+    },
+    {
+      "id": "phone",
+      "hp": 2,
+      "name": "手机",
+      "emoji": "📱",
+      "special": true
+    },
+    {
+      "id": "cup",
+      "hp": 1,
+      "name": "水杯",
+      "emoji": "🥛"
+    },
+    {
+      "id": "books",
+      "hp": 5,
+      "name": "课本",
+      "emoji": "📚"
+    },
+    {
+      "id": "lamp",
+      "hp": 2,
+      "name": "台灯",
+      "emoji": "💡"
+    },
+    {
+      "id": "bed",
+      "hp": 6,
+      "name": "床",
+      "emoji": "🛏️"
+    },
+    {
+      "id": "bed_curtain",
+      "hp": 3,
+      "name": "床帘",
+      "emoji": "🚪",
+      "special": true
+    },
+    {
+      "id": "chair",
+      "hp": 2,
+      "name": "椅子",
+      "emoji": "🪑"
+    },
+    {
+      "id": "clothes",
+      "hp": 1,
+      "name": "脏衣服",
+      "emoji": "👕"
+    },
+    {
+      "id": "snack",
+      "hp": 1,
+      "name": "零食",
+      "emoji": "🍟"
+    },
+    {
+      "id": "poster",
+      "hp": 2,
+      "name": "海报",
+      "emoji": "🖼️"
+    }
+  ],
+  "effects": {
+    "particleCount": 50,
+    "explosionParticleCount": 8,
+    "destroyParticleCount": 12,
+    "comboTimeout": 2000
+  },
+  "performance": {
+    "maxActiveParticles": 30,
+    "animationFrameLimit": 60
+  },
+  "special_contents": {
+    "computer": [
+      "👨‍🏫 导师：今晚必须交！",
+      "👨‍🏫 导师：这点事都做不好？",
+      "👨‍🏫 导师：别人都能加班！"
+    ],
+    "phone": [
+      "💔 我们分手吧",
+      "💔 你很好但不合适",
+      "💔 我有新对象了"
+    ],
+    "bed_curtain": [
+      "💤 呼~~~噜~~~",
+      "💤 音量：100分贝！",
+      "💤 震耳欲聋！"
+    ]
+  }
+}
